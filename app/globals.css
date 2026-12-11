@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fcfcfa;
-  --foreground: #171717;
-  --muted: #5f5f5a;
-  --surface: #f3f3ef;
-  --border: #d9d9d2;
+  color-scheme: dark;
+  --background: #07080a;
+  --foreground: #f3f6f7;
+  --muted: #98a2a8;
+  --surface: #0e1114;
+  --surface-raised: #14191d;
+  --border: #232a2f;
+  --border-strong: #38434a;
+  --accent: #2dd4ff;
+  --accent-foreground: #031015;
+  --gold: #d8b25f;
+  --gold-soft: #f0d79c;
+  --grid-line: rgb(255 255 255 / 0.045);
 }
 
 @theme inline {
@@ -13,23 +21,30 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #111110;
-    --foreground: #f3f3ef;
-    --muted: #b7b7b0;
-    --surface: #191918;
-    --border: #2f2f2c;
-  }
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 
 * {
   border-color: var(--border);
+}
+
+html {
+  scrollbar-color: var(--border-strong) var(--background);
 }
 
 body {
@@ -41,4 +56,14 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

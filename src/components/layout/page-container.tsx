@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Container } from "@/src/components/layout/container";
+import { cn } from "@/src/lib/utils";
 
 type PageContainerProps = {
   children: ReactNode;
@@ -6,7 +8,7 @@ type PageContainerProps = {
 };
 
 export function PageContainer({ children, className }: PageContainerProps) {
-  const baseClassName = "mx-auto w-full max-w-6xl px-6 py-12 sm:py-16";
-
-  return <div className={className ? `${baseClassName} ${className}` : baseClassName}>{children}</div>;
+  return (
+    <Container className={cn("py-12 sm:py-16", className)}>{children}</Container>
+  );
 }

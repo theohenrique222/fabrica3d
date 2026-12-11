@@ -7,7 +7,7 @@ type ErrorPageProps = {
 
 export default function ErrorPage({ reset }: ErrorPageProps) {
   return (
-    <main className="flex flex-1 items-center">
+    <main id="conteudo" tabIndex={-1} className="flex flex-1 items-center">
       <div className="mx-auto w-full max-w-6xl space-y-4 px-6 py-16">
         <p className="text-sm font-medium uppercase tracking-[0.2em] text-foreground/60">Erro</p>
         <h1 className="text-3xl font-semibold tracking-tight text-foreground">
@@ -17,7 +17,7 @@ export default function ErrorPage({ reset }: ErrorPageProps) {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-11 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background"
+          className="inline-flex h-11 items-center rounded-sm bg-accent px-5 text-sm font-semibold uppercase tracking-[0.16em] text-accent-foreground"
         >
           Tentar novamente
         </button>
